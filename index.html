@@ -1,45 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a20">
-  <meta name="description" content="Pixel Party is a tiny retro arcade with Tetris, Snake, 2048, Pong, and Breakout.">
-  <title>Pixel Party — Tiny Arcade</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000007" />
+  <title>Questline Arcade - Tasks, powered by play</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>
-
-  <header class="site-header shell">
-    <a class="brand" href="index.html" aria-label="Pixel Party home"><span class="brand-mark" aria-hidden="true">◆</span><span>PIXEL<br><b>PARTY</b></span></a>
-    <nav class="site-nav" aria-label="Game navigation"><a href="index.html" aria-current="page">HOME</a><a href="tetris.html">TETRIS</a><a href="snake.html">SNAKE</a><a href="2048.html">2048</a><a href="shop.html">SHOP</a></nav>
-    <div class="header-status" aria-label="Arcade status"><span class="coin-wallet">COINS <b data-coin-count>000</b></span><span class="status-dot"></span><span>ARCADE ONLINE</span></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Questline home"><span class="brand-mark">Q</span><span>QUESTLINE ARCADE</span></a>
+    <div class="status"><span class="status-dot"></span><span id="clock">00:00:00</span><span class="status-label">Your session is ready</span></div>
+    <button class="icon-button" id="sound-toggle" aria-label="Mute music" title="Mute music"><span class="material-symbols-outlined" aria-hidden="true">music_note</span></button>
   </header>
 
-  <main id="top" class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Pixel <em>Party</em></h1>
-        <p class="hero-text">Pick a game and play.</p>
-        <a class="primary-button hero-button" href="#cabinets">CHOOSE A GAME <span aria-hidden="true">↓</span></a>
+  <main id="top">
+    <section class="stats section-shell" aria-label="Your progress">
+      <article class="stat-card"><span class="stat-label">Current streak</span><strong id="streak-stat">0 days</strong><span class="stat-meta">Start your first quest today.</span><div class="mini-bars"><i class="muted"></i><i class="muted"></i><i class="muted"></i><i class="muted"></i><i class="muted"></i><i class="muted"></i><i class="muted"></i></div></article>
+      <article class="stat-card"><span class="stat-label">Quest XP</span><strong id="xp-stat">0</strong><span class="stat-meta">You need 1,500 XP to reach the next level.</span><div class="xp-track"><span id="xp-fill"></span></div></article>
+      <article class="stat-card"><span class="stat-label">Today's score</span><strong id="score-stat">0</strong><span class="stat-meta">Play a level to build your score.</span><div class="score-spark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+    </section>
+
+    <section class="workspace section-shell">
+      <div class="panel tasks-panel" id="tasks-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Your quest board</p><h2>Your tasks <span class="count-badge" id="task-count">0</span></h2></div><button class="small-button" id="add-task">Add a task</button></div>
+        <div class="filters" role="tablist"><button class="filter active" data-filter="all">All <span id="all-count">0</span></button><button class="filter" data-filter="open">Active <span id="open-count">0</span></button><button class="filter" data-filter="done">Completed <span id="done-count">0</span></button></div>
+        <div class="task-list" id="task-list"></div>
+        <div class="empty-state" id="empty-state"><div class="empty-icon">*</div><p>Your quest log is clear.</p><span>Add a task to start earning XP.</span></div>
+      </div>
+
+      <div class="panel game-panel" id="game-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Your arcade challenge</p><h2>Pac-Man run</h2></div><div class="game-score"><span>Score</span><strong id="game-score">000000</strong><button class="small-button restart-button" id="restart-game">Restart the run</button></div></div>
+        <div class="game-wrap"><canvas id="game-canvas" width="630" height="510" tabindex="0" aria-label="Pac-Man game with four ghosts"></canvas><div class="game-overlay" id="game-overlay"><div class="overlay-title" id="overlay-title">Ready when you are</div><p id="overlay-copy">Collect the dots and stay away from the ghosts.</p><button class="primary-button" id="start-game">Start the game <span>></span></button></div><div class="game-toast" id="game-toast" aria-live="polite"></div></div>
+        <div class="touch-controls" aria-label="Touch controls"><button data-move="up" aria-label="Move up">UP</button><div><button data-move="left" aria-label="Move left">LEFT</button><button data-move="down" aria-label="Move down">DOWN</button><button data-move="right" aria-label="Move right">RIGHT</button></div></div>
+        <div class="game-controls"><span>Use <kbd>WASD</kbd> or the <kbd>arrow keys</kbd> to move.</span><span class="power-legend"><b class="power-chip hunt-chip">H</b> Hunt <b class="power-chip dash-chip">D</b> Dash <b class="power-chip freeze-chip">F</b> Freeze <b class="power-chip double-chip">2</b> Double score <b class="power-chip beast-chip">B</b> Beast Mode</span></div>
       </div>
     </section>
 
-    <section id="cabinets" class="cabinet-section" aria-label="Game cabinets">
-      <div class="game-cards">
-        <article class="game-card card-tetris"><div class="card-topline"><span class="card-number">01</span><span class="card-tag">STACK / CLEAR</span></div><div class="card-visual tetris-visual" aria-hidden="true"><span class="tetromino t1"></span><span class="tetromino t2"></span><span class="tetromino t3"></span><span class="tetromino t4"></span></div><h2>TETRIS</h2><p>Drop blocks. Clear lines.<br>Keep the stack low.</p><a class="card-button" href="tetris.html">OPEN GAME <span>→</span></a></article>
-        <article class="game-card card-snake"><div class="card-topline"><span class="card-number">02</span><span class="card-tag">EAT / GROW</span></div><div class="card-visual snake-visual" aria-hidden="true"><span class="snake-head"></span><span class="snake-body s1"></span><span class="snake-body s2"></span><span class="snake-body s3"></span><span class="snake-food">✦</span></div><h2>SNAKE</h2><p>One snack at a time.<br>Don’t hit the wall.</p><a class="card-button" href="snake.html">OPEN GAME <span>→</span></a></article>
-        <article class="game-card card-2048"><div class="card-topline"><span class="card-number">03</span><span class="card-tag">SLIDE / MERGE</span></div><div class="card-visual grid-visual" aria-hidden="true"><span>2</span><span>4</span><span>8</span><span>16</span></div><h2>2048</h2><p>Slide the tiles.<br>Build the big one.</p><a class="card-button" href="2048.html">OPEN GAME <span>→</span></a></article>
-        <article class="game-card card-pong"><div class="card-topline"><span class="card-number">04</span><span class="card-tag">SERVE / RETURN</span></div><div class="card-visual pong-visual" aria-hidden="true"><span class="pong-paddle left"></span><span class="pong-ball"></span><span class="pong-paddle right"></span></div><h2>PONG</h2><p>Read the bounce.<br>Beat the CPU to seven.</p><a class="card-button" href="pong.html">OPEN GAME <span>→</span></a></article>
-        <article class="game-card card-breakout"><div class="card-topline"><span class="card-number">05</span><span class="card-tag">BOUNCE / BREAK</span></div><div class="card-visual breakout-visual" aria-hidden="true"><span class="breakout-bricks"></span><span class="breakout-paddle"></span><span class="breakout-ball"></span></div><h2>BREAKOUT</h2><p>Smash every brick.<br>Keep the ball alive.</p><a class="card-button" href="breakout.html">OPEN GAME <span>→</span></a></article>
-        <article class="game-card card-mines"><div class="card-topline"><span class="card-number">06</span><span class="card-tag">REVEAL / FLAG</span></div><div class="card-visual mines-visual" aria-hidden="true"><span>· 1 ·</span><span>1 2 1</span><span>· ⚑ ·</span></div><h2>MINES</h2><p>Read the clues.<br>Mark every hidden mine.</p><a class="card-button" href="mines.html">OPEN GAME <span>→</span></a></article>
+    <section class="feature-grid section-shell" aria-label="Daily challenges and reward shop">
+      <div class="panel daily-panel" id="daily-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Challenges for today</p><h2>Daily challenges <span class="count-badge" id="daily-count">0/0</span></h2></div><span class="daily-date" id="daily-date">Today</span></div>
+        <div class="daily-list" id="daily-list"></div>
+      </div>
+      <div class="panel shop-panel" id="shop-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Spend your rewards</p><h2>Reward shop</h2></div><span class="currency-badge"><span id="coin-stat">0</span> tokens</span></div>
+        <div class="shop-list" id="shop-list"></div>
       </div>
     </section>
+
+    <section class="tip-strip section-shell"><span class="tip-icon">></span><p><strong>How it works</strong> Add a task, play the arcade run, and complete the task that appears when your run ends.</p><span class="tip-decoration">1UP</span></section>
   </main>
 
-  <footer class="site-footer shell"><span>PIXEL PARTY // MADE FOR QUICK RESETS</span><a href="#top">↑ BACK TO TOP</a></footer>
-  <script src="economy.js"></script><script src="script.js"></script>
+  <footer class="footer section-shell"><span>Questline helps you build momentum.</span><span>Your high score is saved <i class="status-dot"></i></span></footer>
+
+  <dialog id="task-dialog" class="task-dialog"><form method="dialog" id="task-form"><div class="dialog-heading"><div><p class="eyebrow">Create a new task</p><h2 id="dialog-title">Add a task</h2></div><button class="close-button" value="cancel" aria-label="Close">X</button></div><label for="task-title">Task name<input id="task-title" name="title" maxlength="70" required placeholder="e.g. Ship the project brief" /></label><div class="form-row"><label for="task-tag">Category<select id="task-tag" name="tag"><option>Focus</option><option>Home</option><option>Health</option><option>Learning</option><option>Admin</option></select></label><label for="task-xp">XP reward<select id="task-xp" name="xp"><option value="50">50 XP</option><option value="100" selected>100 XP</option><option value="200">200 XP</option><option value="300">300 XP</option></select></label></div><input type="hidden" id="task-id" name="id" /><div class="dialog-actions"><button class="text-button" value="cancel">Cancel</button><button class="primary-button" value="default">Save the task <span>></span></button></div></form></dialog>
+
+  <dialog id="complete-dialog" class="task-dialog complete-dialog"><div class="complete-burst">*</div><p class="eyebrow" id="unlock-label">All ghosts defeated</p><h2>Task unlocked</h2><p class="complete-copy">You earned <strong id="reward-xp">100 XP</strong>. Complete this task to continue your run.</p><div class="unlocked-task" id="unlocked-task"></div><div class="dialog-actions"><button class="primary-button" id="focus-unlock">Open the task <span>></span></button></div></dialog>
+  <dialog id="end-task-dialog" class="task-dialog complete-dialog end-task-dialog"><form id="end-task-form"><div class="complete-burst">*</div><p class="eyebrow" id="end-task-label">Run complete</p><h2>Focus check-in</h2><p class="complete-copy">Before you start another run, complete the selected task and tell us how you did it.</p><div class="unlocked-task" id="end-task-name"></div><p class="end-task-wait" id="end-task-wait">Please wait 10 seconds before confirming.</p><label class="end-task-confirm"><input id="end-task-finished" type="checkbox" /> I finished this task.</label><label for="end-task-how">How did you complete it?<textarea id="end-task-how" rows="4" required placeholder="Describe what you did."></textarea></label><div class="dialog-actions"><button class="primary-button" id="end-task-confirm" type="submit" disabled>Confirm completion <span>></span></button></div></form></dialog>
+  <script src="script.js"></script>
 </body>
 </html>

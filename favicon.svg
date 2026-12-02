@@ -1,13 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="5" fill="#090a20"/>
-  <rect x="5" y="5" width="6" height="6" fill="#5ce4ff"/>
-  <rect x="11" y="5" width="6" height="6" fill="#ff4fa3"/>
-  <rect x="17" y="5" width="6" height="6" fill="#ffe477"/>
-  <rect x="5" y="11" width="6" height="6" fill="#ff4fa3"/>
-  <rect x="11" y="11" width="6" height="6" fill="#5ce4ff"/>
-  <rect x="17" y="11" width="6" height="6" fill="#ff4fa3"/>
-  <rect x="5" y="17" width="6" height="6" fill="#ffe477"/>
-  <rect x="11" y="17" width="6" height="6" fill="#ff4fa3"/>
-  <rect x="17" y="17" width="6" height="6" fill="#5ce4ff"/>
-  <rect x="23" y="23" width="4" height="4" fill="#ffe477"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#000007"/>
+  <path d="M7 7h50v50H7z" fill="none" stroke="#182cff" stroke-width="3"/>
+  <path d="M32 14a18 18 0 1 0 15.6 27L32 32l15.6-9A18 18 0 0 0 32 14Z" fill="#fff000"/>
 </svg>
